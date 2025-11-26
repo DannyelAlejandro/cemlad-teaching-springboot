@@ -26,6 +26,7 @@ public class CartController {
         products.add(new ProductResponseDto(Long.valueOf("2"), "Product 2", "PROD2", 8.99));
         products.add(new ProductResponseDto(Long.valueOf("3"), "Product 3", "PROD3", 7.99));
         products.add(new ProductResponseDto(Long.valueOf("4"), "Product 4", "PROD4", 6.99));
+        products.add(new ProductResponseDto(Long.valueOf("5"), "Product 5", "PROD5", 5.99));
         cartResponseDto.setProducts(products);
 
         return ResponseEntity.ok(cartResponseDto);
