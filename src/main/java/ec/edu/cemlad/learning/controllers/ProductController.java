@@ -18,6 +18,7 @@ public class ProductController {
         list.add(new ProductResponseDto(Long.getLong("1"), "Product 1", "PROD1", 9.99));
         list.add(new ProductResponseDto(Long.getLong("2"), "Product 2", "PROD2", 8.99));
         list.add(new ProductResponseDto(Long.getLong("3"), "Product 3", "PROD3", 7.99));
+        list.add(new ProductResponseDto(Long.getLong("4"), "Product 4", "PROD4", 6.99));
 
         return ResponseEntity.ok(list);
     }
