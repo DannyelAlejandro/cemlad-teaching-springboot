@@ -1,16 +1,17 @@
 package ec.edu.cemlad.learning.services;
 
-import ec.edu.cemlad.learning.dto.AddProductDto;
-import ec.edu.cemlad.learning.dto.CartCreateDto;
-import ec.edu.cemlad.learning.dto.CartDto;
+import ec.edu.cemlad.learning.dto.*;
 import ec.edu.cemlad.learning.entities.Cart;
 import ec.edu.cemlad.learning.entities.Product;
 import ec.edu.cemlad.learning.exceptions.ProductNotRemoveException;
 import ec.edu.cemlad.learning.exceptions.ResourceNotFoundException;
+import ec.edu.cemlad.learning.factories.IPaymentFactory;
 import ec.edu.cemlad.learning.repositories.ICartRepository;
 import ec.edu.cemlad.learning.repositories.IProductRepository;
+import ec.edu.cemlad.learning.strategies.IPaymentStrategy;
 import lombok.extern.slf4j.Slf4j;
 import org.modelmapper.ModelMapper;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -21,16 +22,18 @@ public class CartService implements ICartService {
     private final ICartRepository cartRepository;
     private final IProductRepository productRepository;
     private final ModelMapper modelMapper;
+    private final IPaymentFactory paymentFactory;
 
     private static final String STATUS_ACTIVE = "ACT";
     private static final String STATUS_INACTIVE = "INA";
     private static final String STATUS_FINISH = "END";
     private static final String STATUS_CANCELED = "CAN";
 
-    public CartService(ICartRepository cartRepository,  IProductRepository productRepository) {
+    public CartService(ICartRepository cartRepository,  IProductRepository productRepository,  IPaymentFactory paymentFactory) {
         this.cartRepository = cartRepository;
         this.productRepository = productRepository;
         this.modelMapper = new ModelMapper();
+        this.paymentFactory = paymentFactory;
     }
 
     @Override
@@ -85,6 +88,19 @@ public class CartService implements ICartService {
         cart = this.cartRepository.save(cart);
 
         return this.modelMapper.map(cart, CartDto.class);
+    }
+
+    public PayResponseDto payCart(Integer id, PayRequestDto payRequestDto) {
+        cartRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Cart not found"));
+
+        IPaymentStrategy paymentStrategy = this.paymentFactory.getPaymentMethod(payRequestDto.getMethod());
+        String message = paymentStrategy.pay();
+
+        PayResponseDto payResponseDto = new PayResponseDto();
+        payResponseDto.setMessage(message);
+
+        return payResponseDto;
     }
 
     private void recalculateTotal(Cart cart) {
