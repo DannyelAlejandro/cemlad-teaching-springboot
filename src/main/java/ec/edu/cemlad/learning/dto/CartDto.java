@@ -9,10 +9,10 @@ import java.util.List;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class CartResponseDto {
-    private Long id;
-    private Long customerId;
+public class CartDto {
+    private Integer id;
+    private Integer customerId;
     private String status;
     private Double total;
-    private List<ProductResponseDto> products;
+    private List<ProductDto> products;
 }

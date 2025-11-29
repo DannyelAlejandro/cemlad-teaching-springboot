@@ -7,9 +7,6 @@ import lombok.NoArgsConstructor;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class ProductResponseDto {
-    Long id;
-    private String name;
-    private String code;
-    private Double price;
+public class CartCreateDto {
+    Integer customerId;
 }
