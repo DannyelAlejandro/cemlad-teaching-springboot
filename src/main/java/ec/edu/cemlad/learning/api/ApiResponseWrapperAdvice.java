@@ -23,7 +23,10 @@ public class ApiResponseWrapperAdvice implements ResponseBodyAdvice<Object> {
 
     @Override
     public boolean supports(MethodParameter returnType, Class<? extends HttpMessageConverter<?>> converterType) {
-        return true;
+        String requestUri = httpServletRequest.getRequestURI();
+        return !requestUri.contains("/v1/api-docs") 
+                && !requestUri.contains("/swagger-ui") 
+                && !requestUri.contains("/webjars/");
     }
 
     @Override
