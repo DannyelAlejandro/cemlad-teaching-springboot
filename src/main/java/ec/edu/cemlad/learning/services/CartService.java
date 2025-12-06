@@ -24,10 +24,13 @@ public class CartService implements ICartService {
     private final ModelMapper modelMapper;
     private final IPaymentFactory paymentFactory;
 
-    private static final String STATUS_ACTIVE = "ACT";
-    private static final String STATUS_INACTIVE = "INA";
-    private static final String STATUS_FINISH = "END";
-    private static final String STATUS_CANCELED = "CAN";
+    public static final String STATUS_ACTIVE = "ACT";
+    public static final String STATUS_INACTIVE = "INA";
+    public static final String STATUS_FINISH = "END";
+    public static final String STATUS_CANCELED = "CAN";
+
+    public static final String CASH_METHOD = "CASH";
+    public static final String CARD_METHOD = "CARD";
 
     public CartService(ICartRepository cartRepository,  IProductRepository productRepository,  IPaymentFactory paymentFactory) {
         this.cartRepository = cartRepository;
